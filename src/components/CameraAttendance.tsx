@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '../lib/utils';
 import { type AttendanceRecord } from '../types';
 import { playShutterSound, playSuccessSound } from '../lib/audio';
+import { fetchAttendanceRecords, addAttendanceRecord } from '../lib/db';
 
 export default function CameraAttendance() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -43,11 +44,8 @@ export default function CameraAttendance() {
 
   const fetchRecent = async () => {
     try {
-      const response = await fetch('/api/attendance');
-      if (response.ok) {
-        const data = await response.json();
-        setRecentRecords(data.slice(0, 5));
-      }
+      const data = await fetchAttendanceRecords();
+      setRecentRecords(data.slice(0, 5));
     } catch (e) {
       console.warn(e);
     }
@@ -266,22 +264,12 @@ export default function CameraAttendance() {
       }
 
       // Submit to backend
-      const response = await fetch('/api/attendance', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          studentId,
-          studentName,
-          photoBase64: photoData,
-          type: attendanceType
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Gagal menyimpan data kehadiran");
-      }
+      await addAttendanceRecord(
+        studentId,
+        studentName,
+        photoData,
+        attendanceType
+      );
 
       // Success handling
       setSuccessMessage(`Absen ${attendanceType === 'PULANG' ? 'Pulang' : 'Masuk'} ${studentName} berhasil dicatat!`);

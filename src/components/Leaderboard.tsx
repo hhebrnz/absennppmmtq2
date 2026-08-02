@@ -4,6 +4,7 @@ import { id } from 'date-fns/locale';
 import { Trophy, Medal, Star, Crown } from 'lucide-react';
 import { type AttendanceRecord } from '../types';
 import { cn } from '../lib/utils';
+import { fetchAttendanceRecords } from '../lib/db';
 
 export default function Leaderboard() {
   const [records, setRecords] = useState<AttendanceRecord[]>([]);
@@ -14,11 +15,7 @@ export default function Leaderboard() {
     const fetchRecords = async () => {
       try {
         setLoading(true);
-        const response = await fetch('/api/attendance');
-        if (!response.ok) {
-          throw new Error('Gagal mengambil data dari server');
-        }
-        const data = await response.json();
+        const data = await fetchAttendanceRecords();
         setRecords(data);
       } catch (err) {
         console.error(err);

@@ -7,6 +7,7 @@ import { Download, Lock, KeyRound, LogOut, Calendar as CalendarIcon, Search, Fil
 import { cn } from '../lib/utils';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { fetchAttendanceRecords, deleteAttendanceRecord, deleteBatchAttendanceRecords } from '../lib/db';
 
 export default function Dashboard() {
   const [records, setRecords] = useState<AttendanceRecord[]>([]);
@@ -47,14 +48,10 @@ export default function Dashboard() {
   const fetchRecords = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/attendance');
-      if (!response.ok) {
-        throw new Error('Gagal mengambil data dari server');
-      }
-      const data = await response.json();
+      const data = await fetchAttendanceRecords();
       setRecords(data);
     } catch (err: any) {
-      setError(err.message);
+      setError(err.message || 'Gagal mengambil data');
     } finally {
       setLoading(false);
     }
@@ -89,11 +86,7 @@ export default function Dashboard() {
   const handleDeleteSingle = async (id: string) => {
     try {
       setDeletingId(id);
-      const response = await fetch(`/api/attendance/${id}`, {
-        method: 'DELETE'
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Gagal menghapus data');
+      await deleteAttendanceRecord(id);
       
       setRecords(prev => prev.filter(r => r.id !== id));
       setSelectedRecordIds(prev => prev.filter(item => item !== id));
@@ -111,16 +104,10 @@ export default function Dashboard() {
     if (selectedRecordIds.length === 0) return;
     try {
       setIsDeletingBatch(true);
-      const response = await fetch('/api/attendance/delete-batch', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: selectedRecordIds })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Gagal menghapus data terpilih');
+      await deleteBatchAttendanceRecords(selectedRecordIds);
 
       setRecords(prev => prev.filter(r => !selectedRecordIds.includes(r.id)));
-      setToastMessage({ type: 'success', text: `${data.deletedCount || selectedRecordIds.length} data presensi berhasil dihapus!` });
+      setToastMessage({ type: 'success', text: `${selectedRecordIds.length} data presensi berhasil dihapus!` });
       setSelectedRecordIds([]);
       setShowBatchDeleteConfirm(false);
     } catch (err: any) {
