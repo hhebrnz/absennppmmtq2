@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Absensi Wajah",
+  "description": "Aplikasi web absensi interaktif menggunakan deteksi wajah MediaPipe.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

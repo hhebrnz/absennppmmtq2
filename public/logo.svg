@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <!-- Placeholder for Pontren Mumtaz Logo -->
+  <circle cx="100" cy="100" r="90" fill="#f8fafc" stroke="#16a34a" stroke-width="4"/>
+  <path d="M50 120 Q100 150 150 120" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M50 120 Q100 90 150 120" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="100" cy="80" r="20" fill="#16a34a" />
+  <text x="100" y="170" font-family="Arial" font-weight="bold" font-size="16" text-anchor="middle" fill="#000000">PONTRENMUMTQ</text>
+  <text x="100" y="40" font-family="Arial" font-size="10" text-anchor="middle" fill="#000000">BAHASA ARAB - TAHFIDZ</text>
+</svg>
