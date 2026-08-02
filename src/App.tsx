@@ -19,11 +19,10 @@ function Navigation() {
     <header className="h-16 flex items-center justify-between px-4 md:px-8 bg-white border-b border-slate-200 shadow-sm z-10 shrink-0">
       <div className="flex items-center gap-3">
         <Link to="/" className="w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer overflow-hidden bg-white">
-          <img src="/logo.svg" alt="Logo" className="w-full h-full object-contain" />
+          <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain" />
         </Link>
         <h1 className="text-lg font-semibold tracking-tight text-slate-900 flex items-center">
-          <Link to="/">SmartAbsensi</Link>
-          <span className="text-slate-400 font-normal ml-2 hidden sm:inline">| PPMMTQ</span>
+          <Link to="/">My Absen PPMMTQ</Link>
         </h1>
       </div>
 

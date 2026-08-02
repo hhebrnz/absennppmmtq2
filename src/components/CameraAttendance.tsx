@@ -358,7 +358,7 @@ export default function CameraAttendance() {
   const isButtonEnabled = isFaceDetected && isFormValid && !isSubmitting && !isModelLoading && countdown === null;
 
   return (
-    <div className="flex-1 flex gap-6 p-4 sm:p-6 overflow-hidden max-w-[1400px] w-full mx-auto">
+    <div className="flex-1 flex flex-col lg:flex-row gap-6 p-4 sm:p-6 overflow-y-auto lg:overflow-hidden max-w-[1400px] w-full mx-auto custom-scrollbar">
       {/* Hidden file input for photo upload fallback */}
       <input 
         type="file" 
@@ -369,14 +369,14 @@ export default function CameraAttendance() {
       />
 
       {/* Left Column: Camera View */}
-      <div className="flex-1 flex flex-col gap-4 relative">
-        <div className="flex-1 bg-slate-900 rounded-3xl relative overflow-hidden ring-4 ring-slate-200 border-8 border-white shadow-2xl flex items-center justify-center">
+      <div className="flex-1 flex flex-col gap-4 relative min-h-[500px] lg:min-h-0">
+        <div className="flex-1 bg-slate-900 rounded-3xl relative overflow-hidden ring-4 ring-slate-200 border-8 border-white shadow-2xl flex items-center justify-center min-h-[400px] lg:min-h-0">
           
           <div ref={containerRef} className="absolute inset-0 w-full h-full">
             {isModelLoading && (
               <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/80 text-white">
                 <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mb-4"></div>
-                <p className="font-medium">Memuat Modul AI...</p>
+                <p className="font-medium">Memuat Modul Kamera...</p>
               </div>
             )}
 
@@ -444,36 +444,6 @@ export default function CameraAttendance() {
           </div>
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10 pointer-events-none"></div>
-
-          {/* AI Guide Overlays */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] sm:w-72 h-[60%] sm:h-96 border-2 border-white/20 rounded-[4rem] flex flex-col items-center justify-between py-8 z-10 pointer-events-none transition-colors duration-500">
-            {isFaceDetected && (
-              <>
-                <div className="w-4 h-4 border-t-4 border-l-4 border-green-500 absolute -top-1 -left-1 rounded-tl-xl"></div>
-                <div className="w-4 h-4 border-t-4 border-r-4 border-green-500 absolute -top-1 -right-1 rounded-tr-xl"></div>
-                <div className="w-4 h-4 border-b-4 border-l-4 border-green-500 absolute -bottom-1 -left-1 rounded-bl-xl"></div>
-                <div className="w-4 h-4 border-b-4 border-r-4 border-green-500 absolute -bottom-1 -right-1 rounded-br-xl"></div>
-              </>
-            )}
-            
-            <div className="mt-auto flex flex-col items-center">
-              {isFaceDetected && (
-                <div className="bg-green-500/20 px-3 py-1 rounded-full border border-green-400/30 backdrop-blur-sm animate-in fade-in zoom-in duration-300">
-                  <p className="text-[10px] font-bold text-green-400 tracking-widest uppercase">
-                    {uploadedPhotoBase64 ? 'Foto Siap' : 'Face Detected'}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="absolute top-6 left-6 flex items-center gap-2 z-20">
-            <div className={cn("w-3 h-3 rounded-full animate-pulse", cameraActive ? "bg-red-500" : "bg-amber-500")}></div>
-            <span className="text-white text-xs font-medium tracking-wide uppercase drop-shadow-md">
-              {uploadedPhotoBase64 ? 'Uploaded Photo' : cameraActive ? 'Live Camera' : 'Camera Standby'}
-            </span>
-          </div>
-
 
           {/* Input Form Overlay */}
           {(cameraActive || uploadedPhotoBase64) && !capturedPhotoBase64 && (
@@ -633,8 +603,8 @@ export default function CameraAttendance() {
       </div>
 
       {/* Right Column: Status and Logs */}
-      <aside className="w-80 hidden lg:flex flex-col gap-6 h-full">
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 shrink-0">
+      <aside className="w-full lg:w-80 flex flex-col gap-6 h-auto lg:h-full mt-4 lg:mt-0 shrink-0">
+        <div className="hidden lg:block bg-white rounded-3xl p-6 shadow-sm border border-slate-200 shrink-0">
           <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Status Sistem</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -644,7 +614,7 @@ export default function CameraAttendance() {
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-600">MediaPipe AI</span>
+              <span className="text-sm text-slate-600">Deteksi Wajah</span>
               <span className="text-xs font-bold text-green-500 flex items-center gap-1">AKTIF <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div></span>
             </div>
             <div className="flex items-center justify-between">
@@ -665,7 +635,7 @@ export default function CameraAttendance() {
 
 
 
-        <div className="flex-1 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div className="min-h-[300px] lg:flex-1 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 overflow-hidden flex flex-col">
           <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 shrink-0">Absensi Terbaru</h3>
           <div className="flex-1 space-y-4 overflow-y-auto pr-2 custom-scrollbar">
             {recentRecords.length === 0 ? (

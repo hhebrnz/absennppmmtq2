@@ -74,6 +74,12 @@ export default function Dashboard() {
     setPassword('');
   };
 
+  const handleClearCacheAndRefresh = () => {
+    setRecords([]);
+    fetchRecords();
+    setToastMessage({ type: 'success', text: 'Cache lokal dibersihkan & data diperbarui' });
+  };
+
   // Toast auto dismissal
   useEffect(() => {
     if (toastMessage) {
@@ -371,7 +377,7 @@ export default function Dashboard() {
                     setPassword(e.target.value);
                     setLoginError(false);
                   }}
-                  placeholder="admin123"
+                  placeholder="••••••••"
                   className={`w-full pl-10 pr-4 py-3 rounded-xl border ${loginError ? 'border-red-300 focus:ring-red-500' : 'border-slate-200 focus:ring-blue-500'} focus:outline-none focus:ring-2 shadow-inner text-sm`}
                 />
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
@@ -424,6 +430,13 @@ export default function Dashboard() {
           <p className="text-sm text-slate-500 mt-1">Daftar absensi siswa harian berdasarkan verifikasi wajah.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 mt-4 sm:mt-0">
+          <button 
+            onClick={handleClearCacheAndRefresh}
+            className="flex items-center gap-2 bg-white text-slate-700 px-4 py-2 rounded-full font-bold text-sm border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors shrink-0"
+          >
+            <RefreshCw className="w-4 h-4" />
+            Refresh & Clear Cache
+          </button>
           <button 
             onClick={() => setShowReportModal(true)}
             disabled={records.length === 0}
